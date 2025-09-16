@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,13 +29,17 @@ public class CosasController {
 	}
 
 	@GetMapping
+    @Operation(summary="El resumen", description="La descripción mas larga")
 	private ResponseEntity<Collection<Cosa>> findAll() {
 		return ResponseEntity.ok(cosas.values());
 	}
 	
 
 	@GetMapping("/{id}")
-	private ResponseEntity<Cosa> findById(@PathVariable Long id) {
+	private ResponseEntity<Cosa> findById(
+            @PathVariable
+            @Parameter(name="id", description="La descripcion del parámetro", example="3")
+            Long id) {
 		if (cosas.containsKey(id)) {
 			return ResponseEntity.ok(cosas.get(id));
 		} else {
